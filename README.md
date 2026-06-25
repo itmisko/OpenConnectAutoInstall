@@ -115,7 +115,7 @@ MIT License
 
 ## Автор
 
-Автор проекта — канал «DevOps в тапках».
+Автор проекта — канал `DevOps в тапках`.
 
 Больше практических материалов по DevOps, Linux, VPN, инфраструктуре и автоматизации — в Telegram-канале автора:
-**[Подписаться на Telegram-канал DevOpsInTapki](https://t.me/devopsintapki)**
+👉 **[Подписаться на Telegram-канал DevOpsInTapki](https://t.me/devopsintapki)**
