@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps в тапках — Telegram-канал</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f12;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: rgba(255,255,255,0.07);
+    --accent: #00d97e;
+    --accent-dim: rgba(0,217,126,0.12);
+    --accent-glow: rgba(0,217,126,0.25);
+    --text: #e8ecf0;
+    --muted: #6b7a8d;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ───────── Навигация ───────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+    background: rgba(13,15,18,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--muted); }
+
+  nav a.cta-nav {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    transition: background 0.18s;
+  }
+
+  nav a.cta-nav:hover { background: var(--accent-dim); }
+
+  /* ───────── Первый экран ───────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,217,126,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .hero h1 {
+    font-family: var(--mono);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    max-width: 14ch;
+  }
+
+  .hero h1 .accent { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 42ch;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #0d0f12;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 5px;
+    letter-spacing: 0.02em;
+    transition: opacity 0.18s, transform 0.18s;
+  }
+
+  .hero-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .hero-cta svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ───────── Терминальный блок ───────── */
+  .terminal-wrap {
+    padding: 4rem 2rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .terminal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .term-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  .term-body {
+    padding: 1.25rem 1.5rem;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .term-prompt { color: var(--accent); }
+  .term-cmd { color: var(--text); }
+  .term-comment { color: #4a5568; }
+  .term-out { color: #8899b0; }
+  .term-ok { color: var(--accent); }
+  .term-warn { color: #febc2e; }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: blink 1.1s step-end infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ───────── Темы ───────── */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: var(--mono);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .topic-card {
+    background: var(--surface);
+    padding: 1.4rem 1.5rem;
+    transition: background 0.15s;
+  }
+
+  .topic-card:hover { background: var(--surface2); }
+
+  .topic-icon {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(0,217,126,0.2);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .topic-name {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .topic-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ───────── О канале ───────── */
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-text {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  .about-text em {
+    font-style: normal;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.95em;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* ───────── Призыв к действию ───────── */
+  .cta-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-section h2 {
+    font-family: var(--mono);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .cta-section p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+
+  .btn-group { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #0d0f12;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 13px 26px;
+    border-radius: 5px;
+    transition: opacity 0.18s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 13px 26px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: border-color 0.18s, background 0.18s;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+  /* ───────── Подвал ───────── */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ───────── Разделитель ───────── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ───────── Адаптивная вёрстка ───────── */
+  @media (max-width: 600px) {
+    .hero-stats { gap: 1.5rem; }
+    nav { padding: 0 1rem; }
+    .about-card { padding: 1.5rem; }
+    .cta-section { padding: 3rem 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+    .hero-cta, .btn-primary { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Навигация -->
+<nav>
+  <a class="nav-logo" href="#">devops<span>@</span>tapki<span>:~$</span></a>
+  <a class="cta-nav" href="https://t.me/devopsintapki" target="_blank" rel="noopener">Открыть в Telegram →</a>
+</nav>
+
+<!-- Первый экран -->
+<section class="hero">
+  <div class="hero-eyebrow">Авторский DevOps-канал</div>
+  <h1>DevOps<br>в <span class="accent">тапках</span></h1>
+  <p class="hero-sub">
+    Реальные кейсы из продакшена. Без воды и рекламных интеграций.<br>
+    <strong>Ansible, Podman, Kubernetes, nginx</strong> — и всё это в уютной домашней атмосфере.
+  </p>
+  <a class="hero-cta" href="https://t.me/devopsintapki" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/>
+    </svg>
+    Подписаться на канал
+  </a>
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num">#практика</span>
+      <span class="stat-label">реальные задачи</span>
+    </div>
+    <div>
+      <span class="stat-num">#nobullshit</span>
+      <span class="stat-label">только по делу</span>
+    </div>
+    <div>
+      <span class="stat-num">#авторский</span>
+      <span class="stat-label">личный опыт</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Терминал -->
+<div class="terminal-wrap">
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="term-title">bash — devopsintapki</span>
+    </div>
+    <div class="term-body">
+      <div><span class="term-comment"># Свежие посты канала</span></div>
+      <div><span class="term-prompt">$ </span><span class="term-cmd">cat latest_posts.log</span></div>
+      <br>
+      <div><span class="term-ok">✓</span> <span class="term-out">nginx CRLF в map-блоке: почему роутинг ломается на проде</span></div>
+      <div><span class="term-ok">✓</span> <span class="term-out">Ansible omit внутри list — баг или фича?</span></div>
+      <div><span class="term-ok">✓</span> <span class="term-out">Podman rootless + SO_REUSEPORT: распределение нагрузки под лупой</span></div>
+      <div><span class="term-ok">✓</span> <span class="term-out">mTLS 401: как найти незарегистрированный клиентский сертификат</span></div>
+      <div><span class="term-warn">!</span> <span class="term-out">ocserv + nginx на одном 443/TCP — работает, и вот как</span></div>
+      <br>
+      <div><span class="term-prompt">$ </span><span class="term-cmd">echo "Новый пост каждую неделю"<span class="cursor"></span></span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- Темы -->
+<section class="section">
+  <div class="section-label">Темы канала</div>
+  <h2 class="section-title">Что разбираем<br>на практике</h2>
+  <div class="topics-grid">
+    <div class="topic-card">
+      <span class="topic-icon">CI/CD</span>
+      <div class="topic-name">Ansible & автоматизация</div>
+      <div class="topic-desc">Плейбуки, роли, идемпотентность — разбираем неочевидные баги и паттерны.</div>
+    </div>
+    <div class="topic-card">
+      <span class="topic-icon">CONTAINERS</span>
+      <div class="topic-name">Podman & Docker</div>
+      <div class="topic-desc">Rootless, pods, Quadlets, сравнение с Docker — реальный боевой опыт.</div>
+    </div>
+    <div class="topic-card">
+      <span class="topic-icon">K8S</span>
+      <div class="topic-name">Kubernetes & OpenShift</div>
+      <div class="topic-desc">Деплои, отладка, сетевые политики — что можно увидеть только в бою.</div>
+    </div>
+    <div class="topic-card">
+      <span class="topic-icon">NET</span>
+      <div class="topic-name">nginx & проксирование</div>
+      <div class="topic-desc">Конфиги, mTLS, SSO, роутинг по User-Agent — тонкости, которых нет в доках.</div>
+    </div>
+    <div class="topic-card">
+      <span class="topic-icon">SEC</span>
+      <div class="topic-name">PKI & TLS</div>
+      <div class="topic-desc">Цепочки сертификатов, mTLS, PKCS#12 — объясняю так, чтобы наконец понять.</div>
+    </div>
+    <div class="topic-card">
+      <span class="topic-icon">OPS</span>
+      <div class="topic-name">Observability</div>
+      <div class="topic-desc">Prometheus, Grafana, Graylog — настройка мониторинга с нуля до алертов.</div>
+    </div>
+    <div class="topic-card">
+      <span class="topic-icon">VPN</span>
+      <div class="topic-name">Self-hosted сети</div>
+      <div class="topic-desc">ocserv, MTProto, WireGuard — строю инфраструктуру у себя и рассказываю как.</div>
+    </div>
+    <div class="topic-card">
+      <span class="topic-icon">LINUX</span>
+      <div class="topic-name">Linux & системное</div>
+      <div class="topic-desc">Astra Linux, файловые системы, права доступа — всё что под капотом.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- О канале -->
+<section class="section">
+  <div class="section-label">Об авторе</div>
+  <h2 class="section-title">Кто пишет</h2>
+  <div class="about-card">
+    <div class="about-text">
+      Практикующий DevOps-инженер с опытом в банковском энтерпрайзе.
+      Работаю с <em>Podman</em>, <em>Ansible</em>, <em>Kubernetes</em>, <em>nginx</em> и <em>Astra Linux</em> в реальных продуктивных средах.
+      Пишу о задачах, которые решаю сам — с реальными конфигами, логами и выводами.
+    </div>
+    <div class="about-text">
+      Никакого копипаста из документации. Никаких «топ-10 советов». Только разборы
+      конкретных проблем: почему сломалось, как нашли, как починили.
+    </div>
+    <div class="tags">
+      <span class="tag">Ansible</span>
+      <span class="tag">Podman</span>
+      <span class="tag">Kubernetes</span>
+      <span class="tag">OpenShift</span>
+      <span class="tag">nginx</span>
+      <span class="tag">mTLS</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Prometheus</span>
+      <span class="tag">Grafana</span>
+      <span class="tag">Graylog</span>
+      <span class="tag">ocserv</span>
+      <span class="tag">Astra Linux</span>
+      <span class="tag">PKI / TLS</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Финальный призыв к действию -->
+<section class="cta-section">
+  <h2>Залетай в канал</h2>
+  <p>Новые посты, реальные разборы, никакой рекламы.</p>
+  <div class="btn-group">
+    <a class="btn-primary" href="https://t.me/devopsintapki" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/>
+      </svg>
+      Открыть @devopsintapki
+    </a>
+    <a class="btn-secondary" href="https://t.me/devopsintapki" target="_blank" rel="noopener">
+      Читать посты →
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 <a href="https://t.me/devopsintapki">@devopsintapki</a> — DevOps в тапках</p>
+</footer>
+
+</body>
+</html>

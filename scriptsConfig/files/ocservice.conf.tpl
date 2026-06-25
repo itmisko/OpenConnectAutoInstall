@@ -1,0 +1,17 @@
+OCSERV_PREFIX=/usr
+EASYRSA_DIR=/home/${OCSERVICE_USER}/easy-rsa
+VPN_CLIENTS_DIR=/home/${OCSERVICE_USER}/vpn-clients
+AUTH_MODE=plain
+USER_FILE=/etc/ocserv/ocpasswd
+CONFIG_PER_USER=/etc/ocserv/config-per-user
+OCSERV_CONF=/etc/ocserv/ocserv.conf
+USER_HISTORY=/home/${OCSERVICE_USER}/bin/ocservice/user-history.log
+OCCTL=/usr/bin/occtl
+OCPASSWD=/usr/local/bin/ocpasswd-ocservice
+PASSWORD_LENGTH=20
+SERVER_NAME=${VPN_DOMAIN}
+NAMES_ENABLED=yes
+NAMES_FILE=/home/${OCSERVICE_USER}/bin/ocservice/names
+NAMES_USED_FILE=/home/${OCSERVICE_USER}/bin/ocservice/names_used
+SERVER_URL=https://${VPN_DOMAIN}:${VPN_PORT}/
+DOCS_URL=
